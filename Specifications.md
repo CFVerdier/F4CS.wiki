@@ -4,7 +4,7 @@ F4CS supports several specifications, that are detailed on this page.
 All specifications inherent from the general `Spec` class. To construct any specification, it requires a dictionary with at least the following elements/keys:
 
 The following argument are technically optional, but strongly depend on the use-case:
-- `smt_options`:  A dictionary that specifies the SMT solver options, see the [wiki on SMT solver](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers). Default: ` {"solver": 'Z3'}`. ** The default is only suitable for polynomial systems and solutions **
+- `smt_options`:  A dictionary that specifies the SMT solver options, see the [wiki on SMT solver](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers). Default: ` {"solver": 'Z3'}`. **The default is only suitable for polynomial systems and solutions**
 
 Finally, the following arguments are truly optional (provided you like their default value):
 - `number_samples`: The number of (initial) samples the specification conditions are tested on. Default: `10000`.
