@@ -9,7 +9,7 @@ smt_options = {'solver': 'Z3'}
 ```
 
 ## dReal
-The current implementation does not use the Python API, as Windows is not supported. Instead, the SMT files are written to a file and dReal is called on a system level or called through Docker. Therefore, additional path arguments are required.
+The current implementation does not use the Python API, as Windows is not supported. Instead, the SMT files are written to a file and dReal is called on a system level or called through Docker. Therefore, **additional path arguments are required**.
 
 To use dReal, set the `smt_options` key of the specification (sub)class as follows:
 ```
