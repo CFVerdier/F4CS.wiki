@@ -25,6 +25,6 @@ To construct a RWS specification, it requires a dictionary with at least the fol
 
 The following arguments are optional:
 - `gamma`: The (arbitrary) decrease of the Lyapunov Barrier function. Default: `0.01`
-- `rdelta`: The inflation of the boundary set. In the current implementation, the boundary of the safe set is inflated by `rdelta` to obtain a set that included the boundary. Default: `0.01`
+- `rdelta`: The inflation of the boundary set. In the current implementation, the boundary of the safe set is inflated by this value to obtain a set that included the boundary. Default: `0.01`
 
 Moreover, it inherits all the (optional) arguments from the general specification class. 
