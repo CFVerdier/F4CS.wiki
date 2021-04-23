@@ -3,6 +3,9 @@
 - [[Examples]]
   - [Simple system](Examples#simple-integrator-system)
   - [Pendulum system](Examples#pendulum-system)
+- [[Specifications]]
+  - [General specification class](Specifications#general-specification-class)
+  - [Reach-while-stay](Specifications#reach-while-stay-rws)
 - [[SMT-solvers]]
   - [Z3](SMT-solvers#Z3)
   - [dReal](SMT-solvers#dReal)
