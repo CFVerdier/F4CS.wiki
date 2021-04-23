@@ -17,7 +17,7 @@ DREAL_VERSION=4.20.12.1 # your dReal version
 ```
 
 ### Windows
-Unfortunately, dReal is build for Linux/Mac. Luckily, dReal is provided as docker image.
+Unfortunately, dReal is built for Linux/Mac. Luckily, dReal is provided as docker image.
 * Install Docker https://hub.docker.com/editions/community/docker-ce-desktop-windows/
 * Open the Windows power shell and run:
     ```
