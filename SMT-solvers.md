@@ -15,8 +15,11 @@ To use dReal, set the `smt_options` key of the specification (sub)class as follo
 ```
 # path where the SMT files will be stored
 path = '/you_path'
+
 # Path of dReal (Mac/Linux only)
 dReal_path = '/your_dReal_path'  # e.g. '/opt/dreal/4.18.02.2/bin/dreal'
+
+# Set the SMT options
 smt_options = {'solver': 'dReal', 'path': path,
                'dReal_path': dReal_path  # Path of dReal. Only for Mac/Linux
                'dprecision': 0.01,  # Optional: delta precision. See dReal documentation
