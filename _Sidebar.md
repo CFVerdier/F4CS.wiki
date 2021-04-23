@@ -5,7 +5,7 @@
   - [Pendulum system](Examples#pendulum-system)
 - [[Specifications]]
   - [General specification class](Specifications#general-specification-class)
-    -[Uncertainties](Specifications#systems-with-uncertainties)
+    - [Uncertainties](Specifications#systems-with-uncertainties)
   - [Reach-while-stay](Specifications#reach-while-stay-rws)
 - [[SMT-solvers]]
   - [Z3](SMT-solvers#Z3)
