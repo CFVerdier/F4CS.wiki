@@ -1,7 +1,7 @@
 F4CS supports several specifications, that are detailed on this page.
 
 # General specification class
-All specifications inherent from the general `Spec` class. To construct any specification, it requires a dictionary with at least the following elements/keys:
+All specifications inherent from the general `Specification` class. To construct any specification, it requires a dictionary with at least the following elements/keys:
 - `variables`: tuple of symbolic variables of the system. Example: `sympy.symbols('x1, x2')`
 - `inputs`: tuple of symbolic inputs of the system. Example: `sympy.symbols('u1,')`
 - `system`: Symbolic expression of the system dynamics. Example: `sympy.Matrix([x2, u1])`
@@ -28,6 +28,6 @@ To construct a RWS specification, it requires a dictionary with at least the fol
 
 The following arguments are optional:
 - `gamma`: The (arbitrary) decrease of the Lyapunov Barrier function. Default: `0.01`
-- `rdelta`: The inflation of the boundary set. In the current implementation, the boundary of the safe set is inflated by this value to obtain a set that included the boundary. Default: `0.01`
+- `r_delta`: The inflation of the boundary set. In the current implementation, the boundary of the safe set is inflated by this value to obtain a set that included the boundary. Default: `0.01`
 
 Moreover, it inherits all the (optional) arguments from the general specification class. 
