@@ -144,7 +144,7 @@ synthesiser = TBS(options)
 solution = synthesiser.synthesis(spec, template)
 ```
 
-# Pendulum system
+# Spacecraft system
 Next, let us consider a non-polynomial system with uncertainties and input saturation. This example is implemented in `examples/spacecraft.py`.
 
 First, load the required modules:
