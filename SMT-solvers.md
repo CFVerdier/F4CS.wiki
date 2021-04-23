@@ -1,5 +1,3 @@
-# SMT solvers
-
 F4CS currently supports two SMT solvers: Z3 and dReal. 
 
 Z3 is suitable for polynomial systems and solutions, whereas dReal extends to transedenstal functions, with the trade-off that it implements a delta-decidability procedure, and therefore 'tight' inequalities cannot always be proven. Many of the specification classes (e.g. reach-while-stay) in this tool are developed with this restriction in mind.  
