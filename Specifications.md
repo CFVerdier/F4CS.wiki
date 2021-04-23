@@ -1,7 +1,17 @@
 F4CS supports several specifications, that are detailed on this page.
 
 # General specification class
-All specifications inherent from the general `Spec` class. 
+All specifications inherent from the general `Spec` class. To construct any specification, it requires a dictionary with at least the following elements/keys:
+
+The following argument are technically optional, but strongly depend on the use-case:
+- `smt_options`:  A dictionary that specifies the SMT solver options, see the [wiki on SMT solver](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers). Default: ` {"solver": 'Z3'}`. ** The default is only suitable for polynomial systems and solutions **
+
+Finally, the following arguments are truly optional (provided you like their default value):
+- `number_samples`: The number of (initial) samples the specification conditions are tested on. Default: `10000`.
+- `max_samples`: The maximal number of samples considered. When counterexamples are added, the number of samples increases. This number determines the maximum number of samples. Other samples are discarded in a first-in, first-out fashion. Default: `11000`.
+- `epsilon`: Robustness buffer for the sample-based fitness/cost function. In order to produce more robust candidates on basis of the optimization w.r.t. the sample-based fitness (so that the SMT verification is more likely to succeed), the conditions are strengthened with this parameter. **Use with caution**, as nonzero values could yield to the non-existence of solutions. Default `0`. 
+- `c`: Arbitrary small constant to transform strict inequalities to non-strict inequalities. Default: `0.01`.
+
 
 # Reach-while-stay (RWS)
 The reach-while-stay (RWS) specification implies that all solutions _x_(_t_) to the closed-loop system starting from the initial set _I_ eventually reach the goal set _O_, while staying within the safe set _S_.
