@@ -1,4 +1,3 @@
-# Installation
 This tool is still in beta. The project is not yet available on PyPi. Instead, download the project and run
 ```
 pip install -e <path>
