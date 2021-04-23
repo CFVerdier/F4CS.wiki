@@ -25,3 +25,5 @@ smt_options = {'solver': 'dReal', 'path': path,
                }
 ```
 The `dprecision` key denotes the delta precision and is optional argument. See the dReal documentation for more details.
+The `dReal_path` key denotes the path of your dReal installation, and is only required for Mac/Linux systems. 
+
