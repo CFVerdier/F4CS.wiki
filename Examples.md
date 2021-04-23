@@ -102,9 +102,8 @@ template = {'controller': k_template,
             'values': constants  # optional. Otherwise, initialized with zeros
             }
 ```
-Next, we are setting up the SMT solver dReal (see also the [wiki on SMT solvers](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers):
+Next, we are setting up the SMT solver dReal (see also the [wiki on SMT solvers](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers)):
 ```
-
 # path where the SMT files will be stored
 path = '/some_path'
 # Path of dReal (Mac/Linux only)
