@@ -35,4 +35,4 @@ The following arguments are optional:
 - `gamma`: The (arbitrary) decrease of the Lyapunov Barrier function. Default: `0.01`
 - `r_delta`: The inflation of the boundary set. In the current implementation, the boundary of the safe set is inflated by this value to obtain a set that included the boundary. Default: `0.01`
 
-Moreover, it inherits all the (optional) arguments from the general specification class. This includes the possibility of [uncertainties](Specification#Systems-with-uncertainties).
+Moreover, it inherits all the (optional) arguments from the general specification class. This includes the possibility of [uncertainties](Specifications#systems-with-uncertainties).
