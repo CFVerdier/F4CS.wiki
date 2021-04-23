@@ -1,5 +1,5 @@
 # Simple integrator system
-This example is implemented in `examples/simple.py`
+This example is implemented in `examples/simple.py`.
 
 In this example, we are going to synthesize a linear controller that enforces the reach-while-stay specification for a simple integrator system. First, import the required tools. In this case, we want to define our (symbolic) dynamics using sympy, use the RWS specification, and use the template-based synthesis:
 ```
@@ -67,5 +67,69 @@ synthesiser = TBS(options)
 Finally, run the tool to find a solution:
 ```
 # Synthesize a solution.
+solution = synthesiser.synthesis(spec, template)
+```
+
+# Pendulum system
+Next, let us consider a non-polynomial system, namely a pendulum. For this benchmark, Z3 is not appropriate anymore, and we will use dReal. This example is implemented in `examples/pendulum.py`.
+
+First, let us define the system and its specification sets:
+```
+# Define state and input variables
+var_list = x1, x2 = sp.symbols('x1,x2')
+input_list = u1, = sp.symbols('u1,')
+
+# Define your Dynamics
+f_sym = sp.Matrix([x2, 19.6*sp.sin(x1)-16*x2+4*sp.cos(x1)*u1])
+
+Slist = [[-6, 6], [-10, 10]]
+Ilist = [[-0.5, 0.5], [-0.5, 0.5]]
+Olist = [[-0.25, 0.25], [-0.25, 0.25]]
+
+# Create a vector of constants for the template, as well as a symbolic variant
+constants = [1, 1, 1, 1, 1, 1]
+p = sp.symbols('p0:{}'.format(len(constants)))
+
+# Define a controller and certificate function template
+k_template = sp.Array([p[0]*x1+p[1]*x2])
+v_template = p[2]*x1**2+p[3]*x2**2+p[4]*x1*x2+p[5]
+
+# Create a template dictionary. If 'constants' is kept empty, default values
+# are used.
+template = {'controller': k_template,
+            'certificate': v_template,
+            'parameters': p,
+            'values': constants  # optional. Otherwise, initialized with zeros
+            }
+```
+Next, we are setting up the SMT solver dReal (see also the [wiki on SMT solvers](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers):
+```
+
+# path where the SMT files will be stored
+path = '/some_path'
+# Path of dReal (Mac/Linux only)
+dReal_path = '/opt/dreal/4.18.02.2/bin/dreal'
+```
+The remainder is similar to the simple integrator example:
+```
+options = {'Slist': Slist,  # Interval list of the safe set
+           'Ilist': Ilist,  # Interval list of the initial set
+           'Olist': Olist,  # Interval list of the goal set
+           'number_samples': 10000,  # Number of (initial) samples
+           # Maximum number of samples (when adding violations)
+           'max_samp': 13000,
+           'rdelta': 0.01,  # Inflation of the boundary
+           'gamma': 0.01,  # (arbitrary) decrease of the LF
+           'c': 0.01,  # (arbitrary) nonnegative parameter (see manual)
+           'smt_options': smt_options,
+           'epsilon': 0.1,  # Robustness buffer for the sample-based fitness
+           'max_iterations': 30
+           }
+# Initialize specification
+spec = RWS(var_list, input_list, f_sym, options)
+# Initialize an template-based synthesis procedure.
+synthesiser = TBS(options)
+# Synthesize a solution.
+
 solution = synthesiser.synthesis(spec, template)
 ```
