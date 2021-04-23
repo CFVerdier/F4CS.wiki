@@ -5,4 +5,6 @@
 
 [Examples](https://github.com/CFVerdier/F4CS/wiki/Examples)
 
+[Supported specifications](https://github.com/CFVerdier/F4CS/wiki/Specifications)
+
 [How to use different SMT solvers](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers)
