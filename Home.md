@@ -3,4 +3,6 @@
 
 [Installation](https://github.com/CFVerdier/F4CS/wiki/Installation)
 
+[Examples](https://github.com/CFVerdier/F4CS/wiki/Examples)
+
 [How to use different SMT solvers](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers)
