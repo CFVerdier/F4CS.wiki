@@ -17,7 +17,7 @@ Finally, the following arguments are truly optional (provided you like their def
 
 
 # Reach-while-stay (RWS)
-The reach-while-stay (RWS) specification implies that all solutions _x_(_t_) to the closed-loop system starting from the initial set _I_ eventually reach the goal set _O_, while staying within the safe set _S_.
+The reach-while-stay (RWS) specification `RWS` implies that all solutions _x_(_t_) to the closed-loop system starting from the initial set _I_ eventually reach the goal set _O_, while staying within the safe set _S_.
 
 Currently, only hyperrectangles are supported for the sets _S, I,_ and _O_. 
 
