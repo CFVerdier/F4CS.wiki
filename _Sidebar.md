@@ -3,6 +3,7 @@
 - [[Examples]]
   - [Simple system](Examples#simple-integrator-system)
   - [Pendulum system](Examples#pendulum-system)
+  - [Spacecraft system](Examples#spacecraft-system)
 - [[Specifications]]
   - [General specification class](Specifications#general-specification-class)
     - [Uncertainties](Specifications#systems-with-uncertainties)
