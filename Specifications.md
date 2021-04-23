@@ -2,6 +2,9 @@ F4CS supports several specifications, that are detailed on this page.
 
 # General specification class
 All specifications inherent from the general `Spec` class. To construct any specification, it requires a dictionary with at least the following elements/keys:
+- `variables`: tuple of symbolic variables of the system. Example: `sympy.symbols('x1, x2')`
+- `inputs`: tuple of symbolic inputs of the system. Example: `sympy.symbols('u1,')`
+- `system`: Symbolic expression of the system dynamics. Example: `sympy.Matrix([x2, u1])`
 
 The following argument are technically optional, but strongly depend on the use-case:
 - `smt_options`:  A dictionary that specifies the SMT solver options, see the [wiki on SMT solver](https://github.com/CFVerdier/F4CS/wiki/SMT-solvers). Default: ` {"solver": 'Z3'}`. **The default is only suitable for polynomial systems and solutions**
