@@ -4,7 +4,7 @@ This example is implemented in `examples/simple.py`.
 In this example, we are going to synthesize a linear controller that enforces the [reach-while-stay specification](https://github.com/CFVerdier/F4CS/wiki/Specifications#reach-while-stay-rws) for a simple integrator system. First, import the required tools. In this case, we want to define our (symbolic) dynamics using sympy, use the RWS specification, and use the template-based synthesis:
 ```
 import sympy as sp
-from f4cs.specifications import RWS
+from f4cs.specifications.reach_while_stay import RWS
 from f4cs.synthesis import TBS
 ```
 Next, we define our (symbolic) state and input variables, system dynamics, and the intervals for the RWS specification:
@@ -17,9 +17,9 @@ input_list = u1, = sp.symbols('u1,')
 f_sym = sp.Matrix([x2, u1])  # Column vector
 
 # RWS specification
-Slist = [[-15, 15], [-15, 15]]
-Ilist = [[-5, 5], [-5, 5]]
-Olist = [[-1, 1], [-1, 1]]
+S_list = [[-15, 15], [-15, 15]]
+I_list = [[-5, 5], [-5, 5]]
+O_list = [[-0.5, 0.5], [-0.5, 0.5]]
 ```
 Since this is a very simple system, we already have a good idea what the controller and Lyapunov Barrier function (LBF) should/could look like, namely a linear controller and a quadratic LBF:
 ```
@@ -46,13 +46,16 @@ smt_options = {'solver': 'Z3'}
 ```
 Next, set all the options for the solver and initialize the controller and the tool:
 ```
-options = {'Slist': Slist,  # Interval list of the safe set
-           'Ilist': Ilist,  # Interval list of the initial set
-           'Olist': Olist,  # Interval list of the goal set
-           'number_samples': 100,  # Number of (initial) samples
+options = {'variables': var_list,  # tuple of symbolic variables
+           'inputs': input_list,  # tuple of symbolic inputs
+           'system': f_sym,  # symbolic equations of motion
+           'S_list': S_list,  # Interval list of the safe set
+           'I_list': I_list,  # Interval list of the initial set
+           'O_list': O_list,  # Interval list of the goal set
+           'number_samples': 1000,  # Number of (initial) samples
            # Maximum number of samples (when adding violations)
-           'max_samp': 300,
-           'rdelta': 0.01,  # Inflation of the boundary
+           'max_samples': 1300,
+           'r_delta': 0.01,  # Inflation of the boundary
            'gamma': 0.01,  # (arbitrary) decrease of the LF
            'c': 0.01,  # (arbitrary) nonnegative parameter (see manual)
            'smt_options': smt_options,
@@ -60,7 +63,7 @@ options = {'Slist': Slist,  # Interval list of the safe set
            'max_iterations': 30
            }
 # Initialize specification
-spec = RWS(var_list, input_list, f_sym, options)
+spec = RWS(options)
 # Initialize an template-based synthesis procedure.
 synthesiser = TBS(options)
 ```
