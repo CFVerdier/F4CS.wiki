@@ -1,7 +1,7 @@
 # Simple integrator system
 This example is implemented in `examples/simple.py`.
 
-In this example, we are going to synthesize a linear controller that enforces the reach-while-stay specification for a simple integrator system. First, import the required tools. In this case, we want to define our (symbolic) dynamics using sympy, use the RWS specification, and use the template-based synthesis:
+In this example, we are going to synthesize a linear controller that enforces the [reach-while-stay specification](https://github.com/CFVerdier/F4CS/wiki/Specifications#reach-while-stay-rws) for a simple integrator system. First, import the required tools. In this case, we want to define our (symbolic) dynamics using sympy, use the RWS specification, and use the template-based synthesis:
 ```
 import sympy as sp
 from f4cs.specifications import RWS
