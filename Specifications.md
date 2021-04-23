@@ -15,7 +15,7 @@ Finally, the following arguments are truly optional (provided you like their def
 - `epsilon`: Robustness buffer for the sample-based fitness/cost function. In order to produce more robust candidates on basis of the optimization w.r.t. the sample-based fitness (so that the SMT verification is more likely to succeed), the conditions are strengthened with this parameter. **Use with caution**, as nonzero values could yield to the non-existence of solutions. Default `0`. 
 - `c`: Arbitrary small constant to transform strict inequalities to non-strict inequalities. Default: `0.01`.
 
-# Systems with uncertainties
+## Systems with uncertainties
 If the system is subjected to uncertainties, this can be passed by including the following keys:
 - `uncertainties`: List of symbolic disturbances. Example: `sympy.symbols('w1, w2')`.
 - `uncertainty_list`: Interval list of the safe set. Example: `[[-0.1, 0.1], [-0.2, 0.2]]`.
