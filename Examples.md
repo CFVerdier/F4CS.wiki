@@ -143,3 +143,102 @@ synthesiser = TBS(options)
 # Synthesize a solution.
 solution = synthesiser.synthesis(spec, template)
 ```
+
+# Pendulum system
+Next, let us consider a non-polynomial system with uncertainties and input saturation. This example is implemented in `examples/spacecraft.py`.
+
+First, load the required modules:
+```
+import sympy as sp
+import numpy as np
+from f4cs.specifications.reach_while_stay import RWS
+from f4cs.synthesis import TBS
+```
+We define a symbolic saturation function:
+```
+def saturate(x):
+    """Shorthand for saturation function."""
+    return sp.Max(-bound, sp.Min(bound, x))
+```
+We consider a system subjected to input disturbances. To this end, we include 3 uncertainty variables and define the symbolic output y:
+```
+# Define state and input variables
+var_list = x1, x2, x3 = sp.symbols('x1,x2,x3')
+input_list = u1, u2, u3 = sp.symbols('u1, u2, u3')
+dist_var = w1, w2, w3 = sp.symbols('w1, w2, w3')
+
+# Matrix/vector form.
+x = sp.Matrix(var_list)
+w = sp.Matrix(dist_var)
+u = sp.Matrix(input_list)
+y = x+w
+```
+The system dynamics with the input saturation are modelled as follows:
+```
+# Inertia matrix and its inverse
+J = sp.diag(4192., 342., 4200.)
+J_inv = J.inv()
+
+# Input saturation
+bound = 50
+u_sat = sp.Matrix([saturate(u1), saturate(u2), saturate(u3)])
+
+# Define the system dynamics
+f_sym = J_inv*(x.cross(J*x)) + J_inv*u_sat
+```
+Next to defining the RWS specification sets S, I, and O, we also define an interval of the disturbances:
+```
+# Define the system specification sets and disturbance set
+S_list = [[-2, 2], [-2, 2], [-2, 2]]
+I_list = [[-0.5, 0.5], [-0.5, 0.5], [-0.5, 0.5]]
+O_list = [[-0.05, 0.05], [-0.05, 0.05], [-0.05, 0.05]]
+Omega_list = [[-0.01, 0.01], [-0.01, 0.01], [-0.01, 0.01]]
+```
+As before, we consider a linear controller and quadratic Lyapunov barrier function:
+```
+# Assuming a quadratic LF and linear controller,
+n = len(var_list)
+m = len(input_list)
+p = sp.symbols('p0:{}'.format(n**2+n*m+1))
+K = sp.Matrix(p[0:n*m]).reshape(m, n)
+Q = sp.Matrix(p[n*m:n**2+n*m]).reshape(n, n)
+
+k_template = K*y
+v_template = (x.T*Q*x)[0] + p[n**2+n*m]
+
+# Create a template dictionary.
+template = {'controller': k_template,
+            'certificate': v_template,
+            'parameters': p
+            }
+```
+With every variable defined, we set the options and synthesize a controller:
+```
+# Use dReal
+smt_options = {'solver': 'dReal', 'path': path, 'dprecision': 0.01,
+               'dReal_path': dReal_path  # Path of dReal. Only for Mac/Linux
+               }
+
+options = {'variables': var_list,  # List of symbolic states
+           'inputs': input_list,  # List of symbolic inputs
+           'uncertainties': dist_var,  # List of disturbances
+           'system': f_sym,  # System dynamics
+           'S_list': S_list,  # Interval list of the safe set
+           'I_list': I_list,  # Interval of the initial set
+           'O_list': O_list,  # Interval list of the goal set
+           'uncertainty_list': Omega_list,  # Interval of the disturbances
+           'number_samples': 50000,  # Number of (initial) samples
+           'max_samp': 52000,  # Maximum number of counterexamples
+           'gamma': 0.01,  # (arbitrary) decrease of the LF
+           'c': 0.01,  # (arbitrary) nonnegative parameter (see manual)
+           'smt_options': smt_options,  # SMT solver options
+           'epsilon': 0.1,  # Robustness buffer for the sample-based fitness
+           'max_iterations': 20
+           }
+# Initiate the specification
+spec = RWS(options)
+# Initialize an template-based synthesis procedure.
+synthesiser = TBS(options)
+# Synthesize a solution.
+solution = synthesiser.synthesis(spec, template)
+```
