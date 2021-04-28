@@ -14,17 +14,23 @@ The current implementation does not use the Python API, as Windows is not suppor
 To use dReal, set the `smt_options` key of the specification (sub)class as follows:
 ```
 # path where the SMT files will be stored
-path = '/you_path'
+path = '/your_path'
 
 # Path of dReal (Mac/Linux only)
 dReal_path = '/your_dReal_path'  # e.g. '/opt/dreal/4.18.02.2/bin/dreal'
 
 # Set the SMT options
-smt_options = {'solver': 'dReal', 'path': path,
+smt_options = {'solver': 'dReal',
+               'path': path,
                'dReal_path': dReal_path  # Path of dReal. Only for Mac/Linux
-               'dprecision': 0.01,  # Optional: delta precision. See dReal documentation
+               'dReal_precision': 0.01,  # Optional: delta precision. See dReal documentation
                }
 ```
-The `dprecision` key denotes the delta precision and is optional argument. See the dReal documentation for more details.
-The `dReal_path` key denotes the path of your dReal installation, and is only required for Mac/Linux systems. 
+Required arguments:
+- `path`: The path where the SMT files will be stored. This must be an existing path.
+Required arguments for Linux/ Mac:"
+- `dReal_path`: path of your dReal installation.
+Optional arguments:
+- `dReal_precision`: the delta precision/nummerical error bound, see the dReal documentation for more details. Default: `0.001`.
+- `t_max`: Maximum time the SMT solver is allowed to run. After this time, the process is stopped and a time-out is returned. Default: `None`.
 
