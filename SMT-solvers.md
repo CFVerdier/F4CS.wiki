@@ -31,6 +31,6 @@ Required arguments:
 Required arguments for Linux/ Mac:"
 - `dReal_path`: path of your dReal installation.
 Optional arguments:
-- `dReal_precision`: the delta precision/nummerical error bound, see the dReal documentation for more details. Default: `0.001`.
+- `dReal_precision`: the delta precision/numerical error bound, see the dReal documentation for more details. Default: `0.001`.
 - `t_max`: Maximum time the SMT solver is allowed to run. After this time, the process is stopped and a time-out is returned. Default: `None`.
 
